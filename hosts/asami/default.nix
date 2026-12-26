@@ -38,7 +38,10 @@
       };
 
       system.defaults = {
-        NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true;
+        NSGlobalDomain = {
+          AppleInterfaceStyleSwitchesAutomatically = true;
+          ApplePressAndHoldEnabled = false;
+        };
         ".GlobalPreferences" = {
           "com.apple.mouse.scaling" = -1.0;
         };
