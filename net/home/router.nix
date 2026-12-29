@@ -202,16 +202,33 @@
     ether7.poe-out = "off";
   };
 
+  mikrotik."ip/firewall/address-list" = {
+    _key = "comment";
+    public-ip = {
+      list = "public-ip";
+      address = "youko.pub.rab.lol";
+    };
+  };
   mikrotik."ip/firewall/nat" = {
     _key = "comment";
-    _after = [ "interface/pppoe-client" ];
+    _after = [
+      "ip/dhcp-server/lease"
+      "ip/firewall/address-list"
+    ];
     http = {
-      action = "dst-nat";
       chain = "dstnat";
+      action = "dst-nat";
       protocol = "tcp";
       dst-port = "80,443";
-      in-interface = config.mikrotik."interface/pppoe-client".pppoe-v4._name;
-      to-addresses = "192.168.88.10";
+      dst-address-list = config.mikrotik."ip/firewall/address-list".public-ip.list;
+      to-addresses = config.mikrotik."ip/dhcp-server/lease".youko.address;
+    };
+    hairpin = {
+      chain = "srcnat";
+      action = "masquerade";
+      src-address = "192.168.88.0/24";
+      dst-address = config.mikrotik."ip/dhcp-server/lease".youko.address;
+      out-interface = config.mikrotik."interface/bridge".bridge._name;
     };
   };
   mikrotik."ipv6/firewall/filter" = {
