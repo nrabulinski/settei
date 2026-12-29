@@ -6,21 +6,16 @@ let
   perInput = system: flake: {
     packages = flake.packages.${system};
   };
-  # Tests on macOS with auto-allocate-uids are currently broken.
-  # Revert once fixes are found and merged.
-  no-lix-install-checks =
-    { lib, ... }:
-    {
-      nixpkgs.overlays = lib.mkAfter [
-        (_final: prev: {
-          lix = prev.lix.overrideAttrs {
-            doInstallCheck = false;
-            # TODO: Those shouldn't be affected...
-            doCheck = false;
-          };
-        })
-      ];
-    };
+
+  lix-eval = import (inputs.lix + "/release.nix") {
+    systems = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
+    inherit (inputs) nixpkgs;
+    lixSrc = inputs.lix;
+  };
 in
 {
   config.homeModules = rec {
@@ -40,11 +35,10 @@ in
         inputs.disko.nixosModules.disko
         inputs.mailserver.nixosModules.default
         inputs.home-manager.nixosModules.home-manager
+        lix-eval.nixosModules.default
         "${inputs.celler}/nixos/cellerd.nix"
-        inputs.lix-module.nixosModules.default
         "${inputs.ncro}/nix/module.nix"
         "${inputs.nas}/apple-silicon-support"
-        no-lix-install-checks
         {
           # TODO: Will be necessary once cellerd module is contributed to nixpkgs
           # disabledModules = [
@@ -77,9 +71,8 @@ in
         settei
         inputs.agenix.darwinModules.age
         inputs.home-manager.darwinModules.home-manager
-        inputs.lix-module.darwinModules.default
+        lix-eval.darwinModules.default
         "${inputs.ncro}/nix/darwin-module.nix"
-        no-lix-install-checks
       ];
     };
     default = combined;
