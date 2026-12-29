@@ -77,12 +77,11 @@ in
         networkConfig = {
           DHCP = true;
           IPv6PrivacyExtensions = true;
+          IPv6AcceptRA = true;
         };
-        addresses = [
-          {
-            Address = "2a01:113f:4012:6200::d00d/64";
-          }
-        ];
+        ipv6AcceptRAConfig = {
+          Token = "static:::d00d";
+        };
       };
       networking.useNetworkd = true;
 
