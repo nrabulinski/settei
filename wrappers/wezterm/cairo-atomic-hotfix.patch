@@ -1,0 +1,13 @@
+diff --git a/deps/cairo/cairo/src/cairo-atomic-private.h b/deps/cairo/cairo/src/cairo-atomic-private.h
+index 727f97c75..92ac93ce7 100644
+--- a/deps/cairo/cairo/src/cairo-atomic-private.h
++++ b/deps/cairo/cairo/src/cairo-atomic-private.h
+@@ -432,7 +432,7 @@ _cairo_atomic_ptr_cmpxchg_return_old_fallback(void **x, void *oldv, void *newv)
+ #endif
+ 
+ #ifndef _cairo_atomic_ptr_cmpxchg
+-#define _cairo_atomic_ptr_cmpxchg(x, oldv, newv) (_cairo_atomic_ptr_cmpxchg_return_old (x, oldv, newv) == oldv)
++#define _cairo_atomic_ptr_cmpxchg(x, oldv, newv) (_cairo_atomic_ptr_cmpxchg_return_old ((void**)x, oldv, newv) == oldv)
+ #endif
+ 
+ #define _cairo_atomic_uint_get(x) _cairo_atomic_int_get(x)
