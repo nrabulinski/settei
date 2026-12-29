@@ -128,8 +128,11 @@ let
       recommendedGzipSettings = lib.mkDefault true;
       recommendedOptimisation = lib.mkDefault true;
       recommendedTlsSettings = lib.mkDefault true;
+      prependConfig = ''
+        worker_rlimit_nofile 4096;
+      '';
       eventsConfig = ''
-        worker_connections 2000;
+        worker_connections 2048;
       '';
     };
     security.acme = {
