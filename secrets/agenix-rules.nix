@@ -126,4 +126,8 @@ in
     keys.system.youko
     keys.other.bootstrap
   ];
+  "kanidm-immich-secret.age".publicKeys = [
+    keys.system.youko
+    keys.other.bootstrap
+  ];
 }
