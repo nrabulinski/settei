@@ -114,6 +114,7 @@
   services.seerr.enable = true;
   services.deluge = {
     enable = true;
+    package = pkgs.deluged.overrideAttrs { pname = "deluge"; };
     web.enable = true;
     config.download_location = "/media/deluge";
   };

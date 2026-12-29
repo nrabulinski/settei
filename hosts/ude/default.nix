@@ -6,6 +6,7 @@ in
   config.systems.nixos.ude.module =
     {
       config,
+      pkgs,
       modulesPath,
       lib,
       ...
@@ -41,6 +42,7 @@ in
       };
       services.deluge = {
         enable = true;
+        package = pkgs.deluged.overrideAttrs { pname = "deluge"; };
         web.enable = true;
         declarative = true;
         openFirewall = true;
