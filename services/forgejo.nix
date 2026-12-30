@@ -98,19 +98,17 @@
           '';
         };
 
-        settei.iocaine.enable = true;
-        settei.iocaine.protectedHosts."git.rab.lol" = {
+        services.nginx.enable = true;
+        services.nginx.virtualHosts."git.rab.lol" = {
+          forceSSL = true;
+          enableACME = true;
+          acmeRoot = null;
           locations."/" = {
             proxyPass = "http://127.0.0.1:3001";
             proxyWebsockets = true;
           };
-          extraNginxConfig = {
-            forceSSL = true;
-            enableACME = true;
-            acmeRoot = null;
-            # TODO: Allow archives from mirrors again?
-            locations."~* ^/(?:api/v1/repos/)?mirrors/[^/]+/archive(?:/|$)".return = 403;
-          };
+          # TODO: Allow archives from mirrors again?
+          locations."~* ^/(?:api/v1/repos/)?mirrors/[^/]+/archive(?:/|$)".return = 403;
         };
 
         security.acme.certs."git.rab.lol" = {
